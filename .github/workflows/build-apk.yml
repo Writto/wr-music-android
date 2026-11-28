@@ -15,7 +15,7 @@ jobs:
           java-version: '21'
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Prepare Web Assets & Android Project
         run: |
           mkdir -p www
