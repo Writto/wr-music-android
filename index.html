@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="stylesheet" href="https://googleapis.com">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Glossy Reddish-Black Splash Writing "writto" in Calligraphy -->
+  <div class="splash-screen" id="splash">
+    <div class="splash-glass-card">
+      <svg class="writto-svg" viewBox="0 0 650 220">
+        <text x="50%" y="65%" text-anchor="middle" class="writto-stroke">writto</text>
+        <text x="50%" y="65%" text-anchor="middle" class="writto-fill">writto</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Floating Particles + WR Background Watermark Inside Player -->
+  <div class="sparkle-layer" id="sparkles"></div>
+  <img src="wr_logo.png" class="bg-wr-img" id="wrLogo" alt="">
+
+  <div class="app-shell">
+    <header class="top-header">
+      <div>
+        <div class="kicker">A LITTLE OFF THE RECORD</div>
+        <h1 class="page-title" id="pageHeading">Home</h1>
+      </div>
+      <div class="search-wrap">
+        <div class="search-pill">
+          <span>🔍</span>
+          <input type="text" id="search" placeholder="Search global or regional songs..." oninput="onType()" onkeydown="if(event.key==='Enter'){ hideSug(); doSearch(); }">
+        </div>
+        <div class="suggestions" id="sugBox"></div>
+      </div>
+    </header>
+
+    <div class="pill-row">
+      <div class="cat-pill active" onclick="setTab(this, '')">For you</div>
+      <div class="cat-pill" onclick="setTab(this, 'Global Top Hits 2026')">New releases</div>
+      <div class="cat-pill" onclick="setTab(this, 'Travis Scott The Weeknd Hits')">Playlists</div>
+      <div class="cat-pill" onclick="setTab(this, 'Phonk Late Night Drive')">Radio</div>
+    </div>
+
+    <div class="content-split">
+      <div class="scroll-col">
+        <div class="hero-card">
+          <img class="hero-bg" id="heroImg" src="" alt="">
+          <div class="hero-info">
+            <span class="badge">THE LATE SHIFT</span>
+            <h2 class="hero-title" id="heroTitle">After hours</h2>
+            <p class="hero-sub" id="heroSub">Deep cuts. No distractions. • Curated for your night</p>
+          </div>
+          <button class="hero-play" onclick="playHero()">▶</button>
+        </div>
+
+        <div>
+          <div class="sec-head">
+            <h3 id="secTitle">Trending Right Now</h3>
+            <span style="font-size:12px; color:#b59da1; cursor:pointer;" onclick="openHome()">Refresh</span>
+          </div>
+          <div class="mix-grid" id="songGrid"></div>
+        </div>
+      </div>
+
+      <!-- Full-Height Live Video Canvas + Floating Animated Lyrics -->
+      <aside class="lyrics-panel">
+        <video id="canvasVid" class="bg-canvas-vid" autoplay loop muted playsinline></video>
+        <img id="rightCover" class="bg-canvas-vid" src="" alt="" style="display:none;">
+        <div class="canvas-shade"></div>
+
+        <div class="panel-top">
+          <span style="font-size:11px; font-weight:700; letter-spacing:1.5px; color:#ff4d6a;">LIVE LYRICS & CANVAS</span>
+          <span class="mp4-badge" id="canvasBadge" onclick="toggleCanvasMode()">🎬 LIVE VIDEO</span>
+        </div>
+
+        <div class="lyrics-scroll" id="lyricsBox">Select any track to load live lyrics...</div>
+      </aside>
+    </div>
+
+    <footer class="mini-player" id="miniPlayer">
+      <div class="mini-left">
+        <img id="barCover" src="" alt="">
+        <div style="overflow:hidden; flex:1;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div id="nowPlaying" style="font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">—</div>
+            <div class="track-spinner" id="trackSpinner"></div>
+          </div>
+          <div id="nowArtist" style="font-size:11px; color:#b59da1;">—</div>
+        </div>
+      </div>
+
+
+      <div class="mini-prog-wrap">
+        <span id="currTime">0:00</span>
+        <div class="custom-track" id="progTrack" onmousedown="startDrag(event)">
+          <div class="custom-fill" id="progFill"></div>
+          <div class="custom-thumb" id="progThumb"></div>
+        </div>
+        <span id="totTime">0:00</span>
+      </div>
+
+
+      <div class="mini-controls">
+        <button class="icon-btn" onclick="toggleMobileLyrics()" title="Lyrics & Video">🎤</button>
+        <button class="icon-btn" id="likeBtn" onclick="toggleLike()" title="Favorite">♡</button>
+        <button class="icon-btn" onclick="prevSong()">⏮</button>
+        <button class="icon-btn" id="playBtn" onclick="togglePlay()" style="font-size:22px;">▶</button>
+        <button class="icon-btn" onclick="nextSong()">⏭</button>
+      </div>
+
+
+    </footer>
+
+    <nav class="bottom-dock">
+      <div class="dock-btn active" onclick="openHome()">🏠 Home</div>
+      <div class="dock-btn" onclick="loadHome()">🧭 Discover</div>
+      <div class="dock-btn" onclick="quickSearch('Global Top Hits 2026')">📚 Library</div>
+      <div class="dock-btn" onclick="showLiked()">♡ Favorites (<span id="likedCount">0</span>)</div>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
